@@ -2,9 +2,9 @@
 
 This repository provides a comprehensive suite of scripts and tools for building a phenotyping atlas from the MIMIC-IV dataset. The primary goal is to process the raw MIMIC-IV data, generate structured and analyzable datasets for various clinical phenotypes, and provide a framework for training and evaluating phenotyping algorithms using both traditional machine learning and large language models (LLMs).
 
-The project is divided into two main components:
+The project is divided into three main components:
 
-1.  **MIMIC Parser (`mimic_parser.py`)**: A powerful script that processes the raw MIMIC-IV and MIMIC-IV-Note datasets, creating structured and tabular data for a predefined set of clinical phenotypes.
+1.  **MIMIC Parser (`mimic_parser.py`)**: A script that processes the raw MIMIC-IV and MIMIC-IV-Note datasets, creating structured and tabular data for a predefined set of clinical phenotypes.
 2.  **Supervised ML** (**`supervised_ML.py`**): Script for training and evaluating various ML models for EHR phenotyping
 3.  **LLM Evaluation (`llm_evaluation.py`)**: A flexible tool for evaluating the performance of various LLMs in phenotyping tasks based on clinical notes. For detailed documentation on this component, please see [`llm_evaluation_README.md`](./llm_evaluation_README.md).
 
@@ -29,8 +29,8 @@ Before you can use the scripts in this repository, you must first obtain access 
     - **Store MIMIC-IV database in your GCS environment**
     
       ```
-      gs://mipa-bucket/raw/mimic-iv-note'
-      gs://mipa-bucket/raw/mimic-iv'
+      gs://mipa-bucket/raw/mimic-iv-note
+      gs://mipa-bucket/raw/mimic-iv
       ```
     
       
@@ -41,8 +41,8 @@ This project requires **Python 3.11**. We strongly recommend using a virtual env
 
 1.  **Clone the Repository**:
     ```sh
-    git clone https://github.com/your-repo/MIMIC-IV-Phenotype-Atlas.git
-    cd MIMIC-IV-Phenotype-Atlas
+    git clone https://github.com/open-health-data-lab/MIPA.git
+    cd MIPA
     ```
 
 2.  **Create and Activate the Virtual Environment**:
@@ -71,7 +71,7 @@ The `mimic_parser.py` script uses the MedCat library for Named Entity Recognitio
 
 2.  **Configure Paths**:
     Ensure that the paths to the MedCat models are correctly configured in `scripts/constants.py`. By default, the script expects the models to be in the `medcat/medmen` directory.
-    - We expect `/medcat/medmen/cdb.dat` and  `/medcat/medmen/vocab.dat`
+    - We expect `medcat/medmen/cdb.dat` and `medcat/medmen/vocab.dat`
 
 
 ### 4. Configure Google Cloud Storage (GCS)
@@ -222,7 +222,7 @@ The `llm_evaluation.py` script provides comprehensive evaluation of Large Langua
 ### Prerequisites
 
 - Discharge summaries must be manually added to the data/filters directory
-  - `data/filters/golden_notes.csv` containing all discharge summaries of the MIPA dataset can be obtained by running the SQL query `docs/golden_notes.SQL` after obtaining the MIMIC-IV licesence
+  - `data/filters/golden_notes.csv` containing all discharge summaries of the MIPA dataset can be obtained by running the SQL query `docs/golden_notes.SQL` after obtaining the MIMIC-IV licence
   - `data/filters/golden_labels.csv` containing all discharge summaries labels after consensus review (without the notes) is present in the repo
 
 ### Output Structure
@@ -266,7 +266,7 @@ The `supervised_ML.py` script is used to train and evaluate traditional EHR phen
 
 ### Pre-requisites
 
-- The training data and validation data for every phenotype must be available in `gs://mipa-bucket/processed/ ` as per the execution of the mimic_parser.py script
+- The training data and validation data for every phenotype must be available in `gs://mipa-bucket/processed/`, as produced by `mimic_parser.py`
 - GCS configuration as for the MIMIC parser
 
 
@@ -288,7 +288,7 @@ The script supports the following machine learning models:
 python supervised_ML.py
 ```
 
-The scripts trains and evaluates the four aforementioned models across all the phenotypes of the MIPA dataset.
+The script trains and evaluates the four aforementioned models across all the phenotypes of the MIPA dataset.
 
 ### Output Structure
 
@@ -304,10 +304,3 @@ gs://mipa-bucket/models/
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for more details.
-
-
-
-
-
-
-

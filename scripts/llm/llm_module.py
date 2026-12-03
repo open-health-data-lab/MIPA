@@ -381,7 +381,7 @@ class PromptEngineering:
             'diabetes_type_1': "Type 1 Diabetes",
             'diabetes_type_2': "Type 2 Diabetes",
             'c_diff_complication': "Clostridium Difficile Infection During Current Hospital Stay",
-            'c_diff_past': "Clostridium Difficile Before During Current Hospital Stay",
+            'c_diff_past': "Clostridium Difficile Before Current Hospital Stay",
             'dementia': "Dementia",
             'depression': "Depression",
             'hypertension': "Hypertension",
